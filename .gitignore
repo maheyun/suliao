@@ -1,0 +1,7 @@
+node_modules/
+~$*.pptx
+~$*.docx
+.DS_Store
+*.tmp
+.playwright-mcp/
+chemconsulting-page-snapshot.md

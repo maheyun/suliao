@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>中国塑料回收再生行业数据看板 | 2026版</title>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Microsoft YaHei',Arial,sans-serif;background:#f0f2f5;color:#1a1a1a}
+.header{background:linear-gradient(135deg,#0D2E4F,#1F4E79);color:#fff;padding:20px 40px;display:flex;justify-content:space-between;align-items:center}
+.header h1{font-size:24px;font-weight:700}
+.header .sub{font-size:13px;opacity:.75;margin-top:4px}
+.kpi-row{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;padding:20px 40px;margin-top:-10px}
+.kpi-card{background:#fff;border-radius:8px;padding:20px;box-shadow:0 2px 8px rgba(0,0,0,.06);text-align:center;border-top:4px solid #1F4E79}
+.kpi-card.c2{border-top-color:#2E75B6}
+.kpi-card.c3{border-top-color:#E67E22}
+.kpi-card.c4{border-top-color:#1B8C4A}
+.kpi-card .num{font-size:36px;font-weight:800;color:#1F4E79;margin-bottom:4px}
+.kpi-card.c2 .num{color:#2E75B6}
+.kpi-card.c3 .num{color:#E67E22}
+.kpi-card.c4 .num{color:#1B8C4A}
+.kpi-card .unit{font-size:14px;color:#999}
+.kpi-card .label{font-size:14px;color:#333;font-weight:600;margin-top:4px}
+.kpi-card .sub{font-size:11px;color:#999;margin-top:4px}
+.dashboard{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:0 40px 20px}
+.chart-box{background:#fff;border-radius:8px;padding:16px;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.chart-box.full{grid-column:1/-1}
+.chart-box h3{font-size:15px;color:#1F4E79;margin-bottom:8px;padding-bottom:8px;border-bottom:2px solid #D6E4F0}
+.chart{width:100%;height:360px}
+.chart.tall{height:420px}
+.footer{text-align:center;padding:16px;color:#999;font-size:12px;border-top:1px solid #e5e5e5;margin:0 40px}
+.policy-timeline{display:flex;overflow-x:auto;gap:12px;padding:8px 0}
+.policy-node{min-width:140px;background:#EDF2F8;border-radius:6px;padding:12px;text-align:center;border-top:3px solid #2E75B6;flex-shrink:0}
+.policy-node .yr{font-size:18px;font-weight:700;color:#1F4E79}
+.policy-node .tl{font-size:12px;font-weight:600;color:#333;margin:4px 0}
+.policy-node .ds{font-size:10px;color:#666}
+.stars{color:#E67E22;font-size:10px}
+@media(max-width:900px){.kpi-row{grid-template-columns:repeat(2,1fr)}.dashboard{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div>
+    <h1>♻️ 中国塑料回收再生行业数据看板</h1>
+    <div class="sub">数据截至 2026年6月 | 来源：CPRA / 金联创 / 卓创资讯 / CPRRA</div>
+  </div>
+  <div style="text-align:right;font-size:12px;opacity:.7">
+    2025年报 + 2026上半年动态<br>双维数据分析
+  </div>
+</div>
+
+<div class="kpi-row">
+  <div class="kpi-card"><div class="num">2,000<span class="unit"> 万吨</span></div><div class="label">废塑料回收量</div><div class="sub">2025年首次突破2000万 | +2.56%</div></div>
+  <div class="kpi-card c2"><div class="num">1,680<span class="unit"> 万吨</span></div><div class="label">再生塑料产量</div><div class="sub">同比+2.4% | 物理回收为主</div></div>
+  <div class="kpi-card c3"><div class="num">1,035<span class="unit"> 亿元</span></div><div class="label">行业回收价值</div><div class="sub">价格承压微增0.5%</div></div>
+  <div class="kpi-card c4"><div class="num">32<span class="unit">%</span></div><div class="label">废塑料回收率</div><div class="sub">+1pct | 约4000万吨待回收</div></div>
+</div>
+
+<div class="dashboard">
+  <!-- Chart 1: Trend line -->
+  <div class="chart-box full">
+    <h3>📈 中国废塑料回收量趋势（2015-2025年 + 2026年预判）</h3>
+    <div id="chart-trend" class="chart tall"></div>
+  </div>
+
+  <!-- Chart 2: Category pie -->
+  <div class="chart-box">
+    <h3>🥧 2025年废塑料回收品类结构</h3>
+    <div id="chart-pie" class="chart"></div>
+  </div>
+
+  <!-- Chart 3: Company comparison -->
+  <div class="chart-box">
+    <h3>🏢 核心上市公司多维对比</h3>
+    <div id="chart-company" class="chart"></div>
+  </div>
+
+  <!-- Chart 4: 2026 H1 PRAOI -->
+  <div class="chart-box">
+    <h3>📊 2026年上半年 PRAOI 行业运行指数</h3>
+    <div id="chart-praoi" class="chart"></div>
+  </div>
+
+  <!-- Chart 5: Carbon price comparison -->
+  <div class="chart-box">
+    <h3>🌍 中欧碳价对比 & CBAM影响</h3>
+    <div id="chart-carbon" class="chart"></div>
+  </div>
+
+  <!-- Chart 6: Price trend 2026 H1 -->
+  <div class="chart-box full">
+    <h3>💹 2026年上半年主要再生塑料品种价格走势</h3>
+    <div id="chart-price" class="chart tall"></div>
+  </div>
+
+  <!-- Policy Timeline -->
+  <div class="chart-box full">
+    <h3>📜 政策全景时间轴（2021-2026）</h3>
+    <div class="policy-timeline">
+      <div class="policy-node"><div class="yr">2021</div><div class="tl">十四五行动方案</div><div class="ds">塑料污染全链条治理</div><div class="stars">★★★★★</div></div>
+      <div class="policy-node"><div class="yr">2023</div><div class="tl">限塑令一阶段收官</div><div class="ds">禁限一次性塑料制品</div><div class="stars">★★★★</div></div>
+      <div class="policy-node"><div class="yr">2024</div><div class="tl">15项国标发布</div><div class="ds">行业标准化提速</div><div class="stars">★★★★★</div></div>
+      <div class="policy-node"><div class="yr">2025</div><div class="tl">再生材料行动方案</div><div class="ds">2030产量>1950万吨</div><div class="stars">★★★★★</div></div>
+      <div class="policy-node"><div class="yr">2026.2</div><div class="tl">11项设计国标实施</div><div class="ds">可回收再生设计指南</div><div class="stars">★★★★★</div></div>
+      <div class="policy-node"><div class="yr">2027+</div><div class="tl">十五五：强制×EPR</div><div class="ds">从鼓励到强制</div><div class="stars">★★★★</div></div>
+      <div class="policy-node"><div class="yr">2026.1</div><div class="tl">CBAM正式征税</div><div class="ds">碳关税时代开启</div><div class="stars">★★★★★</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="footer">
+  数据来源：中国物资再生协会(CPRA) · 金联创 · 卓创资讯 · 隆众资讯 · CPRRA/废塑料新观察 · GEP Research<br>
+  Dashboard by Candidate | 应聘岗位：行业数据分析与政策研究 | 2026年6月
+</div>
+
+<script>
+// Color palette
+const C = { navy:'#1F4E79', blue:'#2E75B6', lightBlue:'#D6E4F0', accent:'#4ECDC4', orange:'#E67E22', green:'#1B8C4A', red:'#C0392B', gray:'#95A5A6' };
+
+// ====== CHART 1: Trend Line ======
+(function(){
+  var c = echarts.init(document.getElementById('chart-trend'));
+  c.setOption({
+    tooltip: { trigger: 'axis', formatter: '{b}<br/>回收量: <b>{c} 万吨</b>' },
+    grid: { left:60, right:40, top:20, bottom:30 },
+    xAxis: { type:'category', data:['2015','2016','2017','2018','2019','2020','2021','2022','2023','2024','2025','2026E'] },
+    yAxis: { type:'value', name:'万吨', min:1400, max:2200 },
+    series: [{
+      type:'line', data:[1800,1878,1693,1830,1890,1600,1900,1800,1900,1950,2000,null],
+      smooth:true, lineStyle:{color:C.navy,width:3}, itemStyle:{color:C.navy},
+      areaStyle:{color:new echarts.graphic.LinearGradient(0,0,0,1,[{offset:0,color:C.navy},{offset:1,color:'#fff'}])},
+      markLine:{ silent:true, symbol:'none', lineStyle:{type:'dashed',color:C.orange,width:2}, label:{formatter:'2025: 2000万吨',fontSize:12},
+        data:[{yAxis:2000}] },
+      markPoints:[{ coord:['2020',1600], symbolSize:40, itemStyle:{color:C.red},
+        label:{formatter:'疫情触底\n1600万吨',fontSize:10,color:C.red} }]
+    },{
+      type:'line', data:[null,null,null,null,null,null,null,null,null,null,null,2070],
+      lineStyle:{type:'dashed',color:C.accent,width:2}, itemStyle:{color:C.accent},
+      symbol:'diamond', symbolSize:10,
+      label:{show:true,formatter:'2026E: 2070万吨',position:'top',fontSize:11,color:C.accent}
+    }]
+  });
+})();
+
+// ====== CHART 2: Pie ======
+(function(){
+  var c = echarts.init(document.getElementById('chart-pie'));
+  c.setOption({
+    tooltip: { trigger:'item', formatter: '{b}: {c}万吨 ({d}%)' },
+    series: [{
+      type:'pie', radius:['45%','75%'], center:['50%','55%'],
+      data:[
+        {value:640, name:'废PET', itemStyle:{color:C.navy}},
+        {value:415, name:'废PP', itemStyle:{color:C.blue}},
+        {value:410, name:'废PE', itemStyle:{color:C.accent}},
+        {value:485, name:'其他(PS/ABS/PVC等)', itemStyle:{color:C.gray}},
+      ],
+      label:{ formatter:'{b}\n{d}%' },
+      emphasis:{ itemStyle:{shadowBlur:10,shadowOffsetX:0,shadowColor:'rgba(0,0,0,.3)'} }
+    }]
+  });
+})();
+
+// ====== CHART 3: Company Radar ======
+(function(){
+  var c = echarts.init(document.getElementById('chart-company'));
+  c.setOption({
+    tooltip: {},
+    legend: { bottom:0, data:['英科再生','金发科技','惠城环保','格林美','三联虹普'], textStyle:{fontSize:10} },
+    radar: {
+      center:['50%','50%'], radius:'65%',
+      indicator: [
+        {name:'专利技术',max:100},{name:'全球化',max:100},{name:'产能规模',max:100},
+        {name:'品牌影响',max:100},{name:'增长潜力',max:100}
+      ]
+    },
+    series: [{
+      type:'radar',
+      data: [
+        {value:[95,90,75,80,85], name:'英科再生', itemStyle:{color:C.navy}, areaStyle:{color:'rgba(31,78,121,.1)'}},
+        {value:[80,70,90,90,80], name:'金发科技', itemStyle:{color:C.blue}, areaStyle:{color:'rgba(46,117,182,.1)'}},
+        {value:[85,40,65,60,95], name:'惠城环保', itemStyle:{color:C.orange}, areaStyle:{color:'rgba(230,126,34,.1)'}},
+        {value:[75,55,85,85,70], name:'格林美', itemStyle:{color:C.green}, areaStyle:{color:'rgba(27,140,74,.1)'}},
+        {value:[70,80,55,65,75], name:'三联虹普', itemStyle:{color:C.accent}, areaStyle:{color:'rgba(78,205,196,.1)'}},
+      ]
+    }]
+  });
+})();
+
+// ====== CHART 4: PRAOI Gauge ======
+(function(){
+  var c = echarts.init(document.getElementById('chart-praoi'));
+  c.setOption({
+    tooltip: { trigger:'axis' },
+    grid: { left:50, right:30, top:20, bottom:30 },
+    xAxis: { type:'category', data:['1月','2月','3月','4月','5月','6月E'] },
+    yAxis: { type:'value', name:'指数', min:45, max:58 },
+    series: [{
+      type:'bar', data:[47,43,56,50,49.8,48.5],
+      itemStyle:{ color:function(p){
+        var v = p.value;
+        if(v>=55) return C.green;
+        if(v>=50) return C.blue;
+        return C.orange;
+      }},
+      label:{ show:true, position:'top', formatter:'{c}', fontSize:12, fontWeight:'bold' },
+      markLine:{ silent:true, symbol:'none', lineStyle:{type:'dashed',color:C.red,width:2},
+        label:{formatter:'荣枯线 50',fontSize:10}, data:[{yAxis:50}] }
+    }]
+  });
+})();
+
+// ====== CHART 5: Carbon Price ======
+(function(){
+  var c = echarts.init(document.getElementById('chart-carbon'));
+  c.setOption({
+    tooltip: { trigger:'axis' },
+    legend: { bottom:0, textStyle:{fontSize:10} },
+    grid: { left:60, right:60, top:20, bottom:40 },
+    xAxis: { type:'category', data:['2020','2021','2022','2023','2024','2025','2026Q1'] },
+    yAxis: [{ type:'value', name:'EU ETS (€/t)', min:0, max:120 },
+            { type:'value', name:'中国 (¥/t)', min:0, max:120 }],
+    series: [
+      { name:'EU ETS碳价', type:'bar', data:[25,54,80,85,75,88,92],
+        itemStyle:{color:new echarts.graphic.LinearGradient(0,0,0,1,[{offset:0,color:C.navy},{offset:1,color:C.blue}])} },
+      { name:'中国碳价', type:'line', yAxisIndex:1, data:[20,42,55,65,72,81,85],
+        lineStyle:{color:C.orange,width:3}, itemStyle:{color:C.orange}, symbol:'circle', symbolSize:8 },
+    ]
+  });
+})();
+
+// ====== CHART 6: Price trends 2026 H1 ======
+(function(){
+  var c = echarts.init(document.getElementById('chart-price'));
+  c.setOption({
+    tooltip: { trigger:'axis' },
+    legend: { bottom:0, textStyle:{fontSize:10} },
+    grid: { left:60, right:30, top:20, bottom:40 },
+    xAxis: { type:'category', data:['1月','2月','3月','4月','5月','6月E'] },
+    yAxis: { type:'value', name:'价格指数/元/吨' },
+    series: [
+      { name:'再生PP', type:'line', data:[5500,5450,6100,6180,6125,6050],
+        lineStyle:{color:C.navy,width:2.5}, symbol:'circle', symbolSize:6 },
+      { name:'再生PE', type:'line', data:[810,800,835,810,793,785],
+        lineStyle:{color:C.blue,width:2.5}, symbol:'diamond', symbolSize:6 },
+      { name:'再生PET', type:'line', data:[4900,4850,5050,4950,4750,4700],
+        lineStyle:{color:C.accent,width:2.5}, symbol:'triangle', symbolSize:7 },
+      { name:'再生ABS', type:'line', data:[7800,7700,8500,8100,7400,7300],
+        lineStyle:{color:C.orange,width:2.5}, symbol:'rect', symbolSize:6 },
+      { name:'再生EPS', type:'line', data:[6500,6400,6800,6600,6100,6000],
+        lineStyle:{color:C.red,width:2.5,type:'dashed'}, symbol:'arrow', symbolSize:7 },
+    ]
+  });
+})();
+</script>
+</body>
+</html>
